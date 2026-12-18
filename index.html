@@ -21,31 +21,66 @@
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
-<div id="scrollProgress"></div>
 
-<!-- HONEY LOADING SCREEN -->
-<div id="preloader">
-    <div class="loader-content">
-        <h1>HONEY<span>.</span></h1>
-        <div class="loader-line"></div>
-        <p>CREATING DIGITAL EXPERIENCES</p>
-    </div>
-</div>
+<!-- HONEY NAVIGATION HEADER -->
 
-<header>
-    <img src="favicon.png" alt="HONEY Logo" class="honey-logo">
+<header class="honey-header">
 
-    <button class="menu-toggle" id="menuToggle" aria-label="Open menu">☰</button>
+    <a href="#home" class="logo">
+        <img src="favicon.png" alt="HONEY Logo" class="honey-logo">
+    </a>
+
+    <button id="menuToggle" aria-label="Open Menu">
+        ☰
+    </button>
 
     <nav id="mainNav">
         <a href="#home">Home</a>
         <a href="#about">About</a>
         <a href="#services">Services</a>
         <a href="#portfolio">Portfolio</a>
+        <a href="#pricing">Pricing</a>
         <a href="#contact">Contact</a>
     </nav>
+
     <button id="themeToggle" aria-label="Change Theme">☀️</button>
+
 </header>
+
+<div id="scrollProgress"></div>
+
+<!-- HONEY PREMIUM LOADER -->
+<div id="honeyLoader">
+    <div class="loader-particles">
+        <span></span><span></span><span></span>
+        <span></span><span></span><span></span>
+        <span></span><span></span><span></span>
+    </div>
+
+    <div class="loader-content">
+
+        <div class="loader-orbit">
+            <div class="orbit-ring"></div>
+            <div class="orbit-ring ring-two"></div>
+
+            <div class="loader-logo">
+                <span>H</span>
+                <div class="logo-crown">♛</div>
+            </div>
+        </div>
+
+        <h1 class="loader-title">HONEY<span>.</span></h1>
+
+        <p class="loader-subtitle">CREATIVE DIGITAL STUDIO</p>
+
+        <div class="loader-progress">
+            <div class="loader-progress-bar"></div>
+        </div>
+
+        <p class="loader-status">LOADING EXPERIENCE...</p>
+
+    </div>
+</div>
 
 <!-- HERO -->
 <section class="hero" id="home">
@@ -69,6 +104,7 @@ We Create <span id="typingText">Amazing Websites</span>
 
         <div class="hero-buttons">
             <a href="#portfolio" class="btn">Explore Our Work</a>
+            <a href="#pricing">Pricing</a>
             <a href="#contact" class="btn secondary-btn">Contact Us</a>
         </div>
     </div>
@@ -141,9 +177,67 @@ We Create <span id="typingText">Amazing Websites</span>
     </div>
 </section>
 
+<!-- PRICING SECTION -->
+<section id="pricing">
+
+    <p class="section-tag">OUR PACKAGES</p>
+
+    <h2>Choose Your <span>Plan</span></h2>
+
+    <p>Flexible solutions for your business growth.</p>
+
+    <div class="pricing-grid">
+
+        <div class="pricing-card">
+            <h3>Basic</h3>
+            <h2>Starter</h2>
+            <p class="old-price">Rs. 25,000</p>
+            <h2 class="package-price">Rs. 20,000</h2>
+            <p>Perfect for small projects.</p>
+            <ul>
+                <li>Basic Website Design</li>
+                <li>Mobile Responsive</li>
+                <li>Basic Support</li>
+            </ul>
+            <a href="#contact" class="btn">Get Started</a>
+        </div>
+
+        <div class="pricing-card featured">
+            <h3>Professional</h3>
+            <h2>Business</h2>
+            <h2 class="package-price">Rs. 45,000</h2>
+            <p>For growing businesses.</p>
+            <ul>
+                <li>Premium Website Design</li>
+                <li>Mobile Responsive</li>
+                <li>Modern Animations</li>
+                <li>Priority Support</li>
+            </ul>
+            <a href="#contact" class="btn">Get Started</a>
+        </div>
+
+        <div class="pricing-card">
+            <h3>Premium</h3>
+            <h2>Custom</h2>
+            <p>Custom Price</p>
+            <p>For advanced requirements.</p>
+            <ul>
+                <li>Custom Website</li>
+                <li>Premium UI Design</li>
+                <li>Advanced Features</li>
+                <li>Personal Support</li>
+            </ul>
+            <a href="#contact" class="btn">Get Started</a>
+        </div>
+
+    </div>
+
+</section>
+
 
 <!-- PORTFOLIO -->
 <section id="portfolio">
+
     <p class="section-tag">OUR CREATIVE WORK</p>
     <h2>Featured <span>Projects</span></h2>
 
@@ -153,10 +247,13 @@ We Create <span id="typingText">Amazing Websites</span>
 
     <div class="portfolio-grid">
 
+        <!-- PROJECT 01 -->
         <div class="project-card">
+
             <div class="project-preview preview-one">
                 <span class="sample-label">SAMPLE PROJECT</span>
                 <span class="preview-logo">LUXE.</span>
+
                 <div class="preview-content">
                     <small>MODERN FASHION</small>
                     <h3>Style Beyond Limits.</h3>
@@ -171,12 +268,16 @@ We Create <span id="typingText">Amazing Websites</span>
                 </div>
                 <span class="project-number">01</span>
             </div>
+
         </div>
 
+        <!-- PROJECT 02 -->
         <div class="project-card">
+
             <div class="project-preview preview-two">
                 <span class="sample-label">SAMPLE PROJECT</span>
                 <span class="preview-logo">NOVA.</span>
+
                 <div class="preview-content">
                     <small>CREATIVE STUDIO</small>
                     <h3>Think Different.</h3>
@@ -191,12 +292,16 @@ We Create <span id="typingText">Amazing Websites</span>
                 </div>
                 <span class="project-number">02</span>
             </div>
+
         </div>
 
+        <!-- PROJECT 03 -->
         <div class="project-card">
+
             <div class="project-preview preview-three">
                 <span class="sample-label">SAMPLE PROJECT</span>
                 <span class="preview-logo">TECHX.</span>
+
                 <div class="preview-content">
                     <small>FUTURE TECHNOLOGY</small>
                     <h3>Build Your Future.</h3>
@@ -211,9 +316,34 @@ We Create <span id="typingText">Amazing Websites</span>
                 </div>
                 <span class="project-number">03</span>
             </div>
+
         </div>
 
+
+<!-- PROJECT 04 -->
+<a href="shopix.html" target="_blank" class="project-card">
+
+    <div class="project-preview preview-four">
+        <span class="sample-label">SAMPLE PROJECT</span>
+        <span class="preview-logo">SHOPIX.</span>
+
+        <div class="preview-content">
+            <small>PREMIUM ONLINE STORE</small>
+            <h3>Shopping Made Simple.</h3>
+            <span class="preview-button">SHOP NOW</span>
+        </div>
     </div>
+
+    <div class="project-info">
+        <div>
+            <h3>E-commerce Website</h3>
+            <p>Online Store · UI Design</p>
+        </div>
+        <span class="project-number">04</span>
+    </div>
+
+</a>
+
 </section>
 
 <!-- TESTIMONIALS SECTION -->
@@ -385,6 +515,23 @@ We Create <span id="typingText">Amazing Websites</span>
 
 <!-- BACK TO TOP BUTTON -->
 <button id="backToTop" aria-label="Back to top">↑</button>
+
+<script>
+window.addEventListener("load", function () {
+    const loader = document.getElementById("honeyLoader");
+
+    if (loader) {
+        setTimeout(function () {
+            loader.classList.add("loader-hidden");
+
+            setTimeout(function () {
+                loader.style.display = "none";
+            }, 900);
+
+        }, 1200);
+    }
+});
+</script>
 
 </body>
 </html>

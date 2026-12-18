@@ -1442,4 +1442,1012 @@ a {
 
 .form-success.show {
     display: block;
+}/* HONEY PRICING SECTION */
+
+#pricing {
+    padding: 100px 8%;
+    text-align: center;
+}
+
+.pricing-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 25px;
+    margin-top: 50px;
+}
+
+.pricing-card {
+    background: #26143D;
+    border: 1px solid rgba(255, 79, 163, 0.3);
+    border-radius: 20px;
+    padding: 35px 25px;
+    transition: 0.4s ease;
+}
+
+.pricing-card:hover {
+    transform: translateY(-12px);
+    box-shadow: 0 0 30px rgba(255, 79, 163, 0.25);
+    border-color: #FF4FA3;
+}
+
+.pricing-card h3 {
+    color: #FF4FA3;
+    margin-bottom: 15px;
+}
+
+.pricing-card h2 {
+    color: white;
+    margin-bottom: 15px;
+}
+
+.pricing-card p {
+    color: #C7BBD8;
+    margin-bottom: 25px;
+}
+
+.pricing-card ul {
+    list-style: none;
+    margin-bottom: 30px;
+}
+
+.pricing-card li {
+    color: white;
+    padding: 10px 0;
+    border-bottom: 1px solid rgba(255,255,255,0.08);
+}
+
+.pricing-card .btn {
+    display: inline-block;
+    text-decoration: none;
+}
+
+.pricing-card.featured {
+    border: 2px solid #FF4FA3;
+    transform: scale(1.04);
+    box-shadow: 0 0 25px rgba(255, 79, 163, 0.2);
+}
+
+/* MOBILE PRICING */
+
+@media (max-width: 650px) {
+    .pricing-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .pricing-card.featured {
+        transform: none;
+    }
+}
+/* HONEY PACKAGE PRICES */
+
+.old-price {
+    color: #A99BB8;
+    text-decoration: line-through;
+    font-size: 17px;
+    margin: 8px 0;
+}
+
+.package-price {
+    color: #FF4FA3 !important;
+    font-size: 27px;
+    font-weight: 800;
+    margin: 12px 0;
+}
+
+/* HONEY PREMIUM GLASS PRICING EFFECT */
+
+.pricing-card {
+    position: relative;
+    overflow: hidden;
+    backdrop-filter: blur(15px);
+    -webkit-backdrop-filter: blur(15px);
+    background: rgba(139, 53, 255, 0.10);
+    border: 1px solid rgba(255, 79, 163, 0.25);
+    transition: all 0.4s ease;
+}
+
+.pricing-card::before {
+    content: "";
+    position: absolute;
+    top: -100%;
+    left: -100%;
+    width: 200%;
+    height: 200%;
+    background: linear-gradient(
+        120deg,
+        transparent 35%,
+        rgba(255, 255, 255, 0.13) 50%,
+        transparent 65%
+    );
+    transform: rotate(25deg);
+    transition: all 0.7s ease;
+    pointer-events: none;
+}
+
+.pricing-card:hover::before {
+    top: -20%;
+    left: 20%;
+}
+
+.pricing-card:hover {
+    transform: translateY(-12px) scale(1.02);
+    border-color: #FF4FA3;
+    box-shadow:
+        0 15px 40px rgba(139, 53, 255, 0.25),
+        0 0 25px rgba(255, 79, 163, 0.2);
+}
+
+.pricing-card.featured:hover {
+    transform: translateY(-12px) scale(1.05);
+}
+
+/* HONEY GLASS EFFECT - SERVICES, PORTFOLIO & PRICING */
+
+.service-card,
+.project-card,
+.pricing-card {
+    position: relative;
+    overflow: hidden;
+    backdrop-filter: blur(15px);
+    -webkit-backdrop-filter: blur(15px);
+    border: 1px solid rgba(255, 79, 163, 0.25);
+    transition: all 0.4s ease;
+}
+
+.service-card::before,
+.project-card::before,
+.pricing-card::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+        120deg,
+        transparent 30%,
+        rgba(255,255,255,0.14) 50%,
+        transparent 70%
+    );
+    transform: translateX(-120%);
+    transition: transform 0.7s ease;
+    pointer-events: none;
+    z-index: 2;
+}
+
+.service-card:hover::before,
+.project-card:hover::before,
+.pricing-card:hover::before {
+    transform: translateX(120%);
+}
+
+.service-card:hover,
+.project-card:hover,
+.pricing-card:hover {
+    border-color: #FF4FA3;
+    box-shadow:
+        0 12px 35px rgba(139,53,255,0.25),
+        0 0 20px rgba(255,79,163,0.2);
+}
+
+/* HONEY HERO BUTTONS - PREMIUM GLASS ANIMATION */
+
+.hero a,
+.hero .btn {
+    position: relative;
+    display: inline-block;
+    overflow: hidden;
+    padding: 14px 28px;
+    margin: 8px;
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    border-radius: 14px;
+    background: rgba(255, 255, 255, 0.08);
+    backdrop-filter: blur(15px);
+    -webkit-backdrop-filter: blur(15px);
+    color: white;
+    text-decoration: none;
+    transition: all 0.4s ease;
+    box-shadow: 0 5px 20px rgba(139, 53, 255, 0.12);
+}
+
+.hero a:hover,
+.hero .btn:hover {
+    transform: translateY(-6px);
+    background: linear-gradient(
+        135deg,
+        rgba(139, 53, 255, 0.45),
+        rgba(255, 79, 163, 0.35)
+    );
+    border-color: #FF4FA3;
+    box-shadow:
+        0 0 15px rgba(255, 79, 163, 0.5),
+        0 0 30px rgba(139, 53, 255, 0.3);
+}
+
+/* GLASS SHINE */
+.hero a::before,
+.hero .btn::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: -120%;
+    width: 70%;
+    height: 100%;
+    background: linear-gradient(
+        90deg,
+        transparent,
+        rgba(255, 255, 255, 0.3),
+        transparent
+    );
+    transform: skewX(-25deg);
+    transition: 0.7s ease;
+    pointer-events: none;
+}
+
+.hero a:hover::before,
+.hero .btn:hover::before {
+    left: 140%;
+}
+
+/* HONEY HERO - FUTURISTIC GLASS BACKGROUND */
+
+.hero {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+}
+
+.hero::before {
+    content: "";
+    position: absolute;
+    width: 420px;
+    height: 420px;
+    top: 5%;
+    right: -100px;
+    background: radial-gradient(
+        circle,
+        rgba(139, 53, 255, 0.28),
+        transparent 70%
+    );
+    filter: blur(35px);
+    animation: heroFloat 7s ease-in-out infinite alternate;
+    z-index: -1;
+    pointer-events: none;
+}
+
+.hero::after {
+    content: "";
+    position: absolute;
+    width: 350px;
+    height: 350px;
+    bottom: -100px;
+    left: -80px;
+    background: radial-gradient(
+        circle,
+        rgba(255, 79, 163, 0.22),
+        transparent 70%
+    );
+    filter: blur(40px);
+    animation: heroFloat 9s ease-in-out infinite alternate-reverse;
+    z-index: -1;
+    pointer-events: none;
+}
+
+@keyframes heroFloat {
+    from {
+        transform: translate3d(0, -20px, 0) scale(0.9);
+    }
+    to {
+        transform: translate3d(20px, 25px, 0) scale(1.15);
+    }
+}
+
+/* HERO GLASS CONTENT */
+
+.hero-content {
+    position: relative;
+    z-index: 2;
+    padding: 35px;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 25px;
+    background: rgba(255, 255, 255, 0.025);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    box-shadow: 0 15px 50px rgba(0, 0, 0, 0.15);
+}
+
+@media (max-width: 650px) {
+    .hero-content {
+        padding: 20px;
+    }
+}
+
+/* HONEY - ANIMATED 3D BACKGROUND */
+
+.hero {
+    perspective: 1000px;
+}
+
+.hero-glow {
+    transform-style: preserve-3d;
+    animation: honey3D 8s ease-in-out infinite alternate;
+}
+
+@keyframes honey3D {
+    0% {
+        transform: translate3d(-10px, 0, 0) rotateX(0deg) rotateY(-5deg);
+    }
+
+    50% {
+        transform: translate3d(15px, -15px, 30px) rotateX(5deg) rotateY(5deg);
+    }
+
+    100% {
+        transform: translate3d(-5px, 10px, 0) rotateX(-3deg) rotateY(-5deg);
+    }
+}
+
+/* FLOATING GLASS ORBS */
+
+.hero-content::before,
+.hero-content::after {
+    content: "";
+    position: absolute;
+    width: 90px;
+    height: 90px;
+    border-radius: 50%;
+    background: linear-gradient(
+        135deg,
+        rgba(139, 53, 255, 0.25),
+        rgba(255, 79, 163, 0.15)
+    );
+    border: 1px solid rgba(255,255,255,0.15);
+    backdrop-filter: blur(12px);
+    pointer-events: none;
+    z-index: -1;
+}
+
+.hero-content::before {
+    top: -35px;
+    right: -25px;
+    animation: honeyOrb 6s ease-in-out infinite alternate;
+}
+
+.hero-content::after {
+    bottom: -30px;
+    left: -25px;
+    width: 65px;
+    height: 65px;
+    animation: honeyOrb 8s ease-in-out infinite alternate-reverse;
+}
+
+@keyframes honeyOrb {
+    from {
+        transform: translateY(0) rotate(0deg);
+    }
+    to {
+        transform: translateY(-25px) rotate(35deg);
+    }
+}
+
+/* HONEY CURSOR FOLLOW GLOW */
+
+.hero {
+    position: relative;
+}
+
+.hero {
+    background-image: radial-gradient(
+        350px circle at var(--mouse-x, 50%) var(--mouse-y, 50%),
+        rgba(255, 79, 163, 0.12),
+        transparent 75%
+    );
+}
+
+/* =================================
+   HONEY PREMIUM LOADING SCREEN
+================================= */
+
+#honeyLoader {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100vh;
+    z-index: 999999;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+    background:
+        radial-gradient(circle at 50% 45%, #35105e 0%, #190D2B 45%, #080410 100%);
+}
+
+/* BACKGROUND LIGHTS */
+
+#honeyLoader::before {
+    content: "";
+    position: absolute;
+    width: 450px;
+    height: 450px;
+    background: #8B35FF;
+    opacity: 0.18;
+    filter: blur(120px);
+    border-radius: 50%;
+    animation: loaderLight 5s ease-in-out infinite alternate;
+}
+
+#honeyLoader::after {
+    content: "";
+    position: absolute;
+    width: 350px;
+    height: 350px;
+    right: 5%;
+    bottom: 5%;
+    background: #FF4FA3;
+    opacity: 0.15;
+    filter: blur(110px);
+    border-radius: 50%;
+    animation: loaderLight 6s ease-in-out infinite alternate-reverse;
+}
+
+@keyframes loaderLight {
+    from { transform: scale(0.8); }
+    to { transform: scale(1.3); }
+}
+
+/* MAIN CONTENT */
+
+.loader-content {
+    position: relative;
+    z-index: 2;
+    text-align: center;
+    padding: 50px 30px;
+}
+
+/* ROTATING NEON RING */
+
+.loader-content::before {
+    content: "";
+    position: absolute;
+    width: 260px;
+    height: 260px;
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, -50%);
+    border-radius: 50%;
+    border: 2px solid transparent;
+    border-top-color: #FF4FA3;
+    border-bottom-color: #8B35FF;
+    box-shadow:
+        0 0 20px #8B35FF,
+        inset 0 0 20px rgba(255,79,163,0.2);
+    animation: honeyRing 4s linear infinite;
+    pointer-events: none;
+}
+
+@keyframes honeyRing {
+    from { transform: translate(-50%, -50%) rotate(0deg); }
+    to { transform: translate(-50%, -50%) rotate(360deg); }
+}
+
+/* HONEY LOGO TEXT */
+
+.loader-content h1 {
+    position: relative;
+    font-size: clamp(55px, 9vw, 85px);
+    font-weight: 900;
+    letter-spacing: 8px;
+    color: #FFFFFF;
+    text-shadow:
+        0 0 10px #FFFFFF,
+        0 0 25px #8B35FF,
+        0 0 45px #FF4FA3;
+    animation: honeyLogoGlow 2s ease-in-out infinite alternate;
+}
+
+.loader-content h1 span {
+    color: #FF4FA3;
+}
+
+@keyframes honeyLogoGlow {
+    from {
+        text-shadow: 0 0 10px #8B35FF;
+        transform: scale(0.98);
+    }
+    to {
+        text-shadow:
+            0 0 15px #FFFFFF,
+            0 0 35px #8B35FF,
+            0 0 55px #FF4FA3;
+        transform: scale(1.04);
+    }
+}
+
+/* TAGLINE */
+
+.loader-content p {
+    margin-top: 15px;
+    color: #DCC9F5;
+    font-size: 12px;
+    letter-spacing: 6px;
+    font-weight: 600;
+}
+
+/* ANIMATED LOADING LINE */
+
+.loader-line {
+    width: 220px;
+    height: 4px;
+    margin: 35px auto 0;
+    border-radius: 20px;
+    background: rgba(255,255,255,0.12);
+    overflow: hidden;
+    box-shadow: 0 0 15px rgba(139,53,255,0.3);
+}
+
+.loader-line::before {
+    content: "";
+    display: block;
+    width: 45%;
+    height: 100%;
+    border-radius: 20px;
+    background: linear-gradient(90deg, #8B35FF, #FF4FA3);
+    box-shadow: 0 0 15px #FF4FA3;
+    animation: honeyLoading 2s ease-in-out infinite;
+}
+
+@keyframes honeyLoading {
+    0% { transform: translateX(-110%); }
+    100% { transform: translateX(330%); }
+}
+
+/* FLOATING PARTICLES */
+
+#honeyLoader .loader-content {
+    animation: loaderFloat 4s ease-in-out infinite;
+}
+
+@keyframes loaderFloat {
+    0%, 100% { margin-top: 0; }
+    50% { margin-top: -12px; }
+}
+
+/* MOBILE RESPONSIVE */
+
+@media (max-width: 600px) {
+    .loader-content::before {
+        width: 220px;
+        height: 220px;
+    }
+
+    .loader-content h1 {
+        letter-spacing: 5px;
+    }
+
+    .loader-content p {
+        font-size: 9px;
+        letter-spacing: 3px;
+    }
+
+    .loader-line {
+        width: 180px;
+    }
+}
+
+/* HONEY LOADER SMOOTH EXIT */
+
+#honeyLoader {
+    opacity: 1;
+    visibility: visible;
+    transition: opacity 0.9s ease, visibility 0.9s ease;
+}
+
+#honeyLoader.loader-hidden {
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+}
+/* HONEY LOADER PREMIUM ENTRANCE */
+
+.loader-content {
+    animation: honeyEntrance 1.2s ease-out both;
+}
+
+@keyframes honeyEntrance {
+    0% {
+        opacity: 0;
+        transform: translateY(25px) scale(0.92);
+        filter: blur(10px);
+    }
+
+    100% {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+        filter: blur(0);
+    }
+}
+/* HONEY WHATSAPP PREMIUM GLASS BUTTON */
+
+#contact > a.whatsapp {
+    position: relative;
+    display: inline-block;
+    overflow: hidden;
+    padding: 16px 32px;
+    margin-top: 25px;
+    border: 1px solid rgba(255, 255, 255, 0.35);
+    border-radius: 15px;
+    background: rgba(255, 255, 255, 0.08);
+    backdrop-filter: blur(15px);
+    -webkit-backdrop-filter: blur(15px);
+    color: #FFFFFF;
+    font-weight: 700;
+    text-decoration: none;
+    box-shadow:
+        0 8px 25px rgba(139, 53, 255, 0.2),
+        inset 0 1px 1px rgba(255, 255, 255, 0.2);
+    transition: all 0.4s ease;
+}
+
+#contact > a.whatsapp::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: -120%;
+    width: 70%;
+    height: 100%;
+    background: linear-gradient(
+        90deg,
+        transparent,
+        rgba(255, 255, 255, 0.35),
+        transparent
+    );
+    transform: skewX(-25deg);
+    transition: 0.7s ease;
+    pointer-events: none;
+}
+
+#contact > a.whatsapp:hover::before {
+    left: 140%;
+}
+
+#contact > a.whatsapp:hover {
+    transform: translateY(-6px);
+    background: linear-gradient(
+        135deg,
+        rgba(139, 53, 255, 0.45),
+        rgba(255, 79, 163, 0.35)
+    );
+    border-color: #FF4FA3;
+    box-shadow:
+        0 0 20px rgba(255, 79, 163, 0.45),
+        0 10px 30px rgba(139, 53, 255, 0.3);
+}
+
+/* HONEY PREMIUM GLASS CONTACT FORM */
+
+.inquiry-form {
+    position: relative;
+    overflow: hidden;
+    background: rgba(255, 255, 255, 0.055);
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    border-radius: 24px;
+    box-shadow:
+        0 15px 45px rgba(0, 0, 0, 0.25),
+        0 0 25px rgba(139, 53, 255, 0.12);
+    transition: all 0.4s ease;
+}
+
+.inquiry-form:hover {
+    border-color: rgba(255, 79, 163, 0.5);
+    box-shadow:
+        0 20px 50px rgba(139, 53, 255, 0.2),
+        0 0 30px rgba(255, 79, 163, 0.12);
+    transform: translateY(-5px);
+}
+
+.inquiry-form input,
+.inquiry-form select,
+.inquiry-form textarea {
+    background: rgba(17, 9, 31, 0.55);
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    backdrop-filter: blur(10px);
+    transition: all 0.3s ease;
+}
+
+.inquiry-form input:focus,
+.inquiry-form select:focus,
+.inquiry-form textarea:focus {
+    border-color: #fc268e;
+    box-shadow: 0 0 15px rgba(255, 79, 163, 0.2);
+    transform: scale(1.01);
+}
+
+/* HONEY PREMIUM GLASS FAQ */
+
+.faq-item {
+    position: relative;
+    overflow: hidden;
+    margin: 18px auto;
+    padding: 22px 25px;
+    max-width: 850px;
+    background: rgba(255, 255, 255, 0.055);
+    backdrop-filter: blur(15px);
+    -webkit-backdrop-filter: blur(15px);
+    border: 1px solid rgba(255, 255, 255, 0.13);
+    border-radius: 16px;
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+    transition: all 0.4s ease;
+}
+
+.faq-item:hover {
+    transform: translateY(-4px);
+    border-color: rgba(255, 79, 163, 0.55);
+    box-shadow: 0 0 25px rgba(139, 53, 255, 0.2);
+}
+
+.faq-question {
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    background: transparent;
+    border: none;
+    color: #FFFFFF;
+    font-size: 17px;
+    font-weight: 700;
+    text-align: left;
+    cursor: pointer;
+    transition: color 0.3s ease;
+}
+
+.faq-question:hover {
+    color: #FF4FA3;
+}
+
+.faq-item p {
+    color: #C7BBD8;
+    line-height: 1.8;
+    margin-top: 15px;
+}
+
+/* HONEY PREMIUM ABOUT GLASS */
+
+#about {
+    position: relative;
+}
+
+#about > p:not(.section-tag),
+#about > h2 {
+    position: relative;
+    z-index: 1;
+}
+
+#about {
+    isolation: isolate;
+}
+
+#about::before {
+    content: "";
+    position: absolute;
+    width: 320px;
+    height: 320px;
+    top: 15%;
+    left: 50%;
+    transform: translateX(-50%);
+    background: radial-gradient(
+        circle,
+        rgba(139, 53, 255, 0.18),
+        transparent 70%
+    );
+    filter: blur(35px);
+    pointer-events: none;
+    z-index: -1;
+}
+
+#about > p:not(.section-tag) {
+    max-width: 800px;
+    margin: 20px auto;
+    padding: 25px;
+    color: #DCC9F5;
+    line-height: 1.9;
+    background: rgba(255, 255, 255, 0.045);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    border-radius: 18px;
+    backdrop-filter: blur(15px);
+    -webkit-backdrop-filter: blur(15px);
+    transition: 0.4s ease;
+}
+
+#about > p:not(.section-tag):hover {
+    border-color: rgba(255, 79, 163, 0.5);
+    box-shadow: 0 0 25px rgba(139, 53, 255, 0.18);
+    transform: translateY(-4px);
+}
+
+/* HONEY NAVIGATION HEADER RESTORE */
+
+.honey-header {
+    position: sticky;
+    top: 0;
+    z-index: 9999;
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    padding: 15px 6%;
+    background: rgba(25, 13, 43, 0.85);
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+    border-bottom: 1px solid rgba(255, 79, 163, 0.2);
+    box-shadow: 0 5px 25px rgba(0, 0, 0, 0.15);
+}
+
+.honey-header .logo {
+    display: flex;
+    align-items: center;
+    text-decoration: none;
+}
+
+.honey-header nav {
+    display: flex;
+    align-items: center;
+    gap: 25px;
+}
+
+.honey-header nav a {
+    color: #FFFFFF;
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 600;
+    transition: 0.3s ease;
+}
+
+.honey-header nav a:hover {
+    color: #FF4FA3;
+    text-shadow: 0 0 12px #FF4FA3;
+}
+
+#menuToggle {
+    display: none;
+    background: transparent;
+    border: 1px solid rgba(255, 79, 163, 0.4);
+    color: #FFFFFF;
+    font-size: 25px;
+    border-radius: 8px;
+    padding: 5px 12px;
+    cursor: pointer;
+}
+
+#themeToggle {
+    background: rgba(255, 255, 255, 0.08);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: 10px;
+    padding: 9px 12px;
+    cursor: pointer;
+}
+
+/* MOBILE NAVIGATION */
+
+@media (max-width: 850px) {
+
+    .honey-header {
+        flex-wrap: wrap;
+    }
+
+    #menuToggle {
+        display: block;
+        margin-left: auto;
+    }
+
+    .honey-header nav {
+        display: none;
+        width: 100%;
+        flex-direction: column;
+        align-items: center;
+        gap: 20px;
+        padding: 20px;
+        background: rgba(17, 9, 31, 0.96);
+        border: 1px solid rgba(255, 79, 163, 0.25);
+        border-radius: 15px;
+    }
+
+    .honey-header nav.open {
+        display: flex;
+    }
+}
+
+/* HONEY PORTFOLIO - SHOPIX ECOMMERCE */
+
+.preview-four {
+    position: relative;
+    overflow: hidden;
+    min-height: 300px;
+    background:
+        radial-gradient(circle at 80% 20%, rgba(255, 79, 163, 0.35), transparent 35%),
+        linear-gradient(135deg, #160B29, #35105E 55%, #8B35FF);
+    border: 1px solid rgba(255, 79, 163, 0.35);
+}
+
+.preview-four::before {
+    content: "SHOP";
+    position: absolute;
+    right: -15px;
+    bottom: -35px;
+    font-size: 100px;
+    font-weight: 900;
+    color: rgba(255, 255, 255, 0.06);
+    letter-spacing: -5px;
+}
+
+.preview-four .preview-logo {
+    color: #FFFFFF;
+    font-size: 28px;
+    font-weight: 900;
+    letter-spacing: 3px;
+    text-shadow: 0 0 15px #FF4FA3;
+}
+
+.preview-four .preview-content {
+    position: relative;
+    z-index: 2;
+    padding-top: 45px;
+}
+
+.preview-four .preview-content small {
+    color: #FFB4D9;
+    letter-spacing: 3px;
+    font-weight: 700;
+}
+
+.preview-four .preview-content h3 {
+    color: #FFFFFF;
+    font-size: 29px;
+    max-width: 250px;
+    line-height: 1.2;
+    margin: 15px 0;
+    text-shadow: 0 0 15px rgba(255, 255, 255, 0.2);
+}
+
+.preview-four .preview-button {
+    display: inline-block;
+    padding: 10px 22px;
+    border: 1px solid rgba(255, 255, 255, 0.5);
+    border-radius: 30px;
+    color: #FFFFFF;
+    background: rgba(255, 255, 255, 0.12);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 2px;
+    box-shadow: 0 0 18px rgba(255, 79, 163, 0.25);
+    transition: 0.4s ease;
+}
+
+.preview-four .preview-button:hover {
+    background: linear-gradient(135deg, #8B35FF, #FF4FA3);
+    box-shadow: 0 0 25px rgba(255, 79, 163, 0.6);
+    transform: translateY(-4px);
+}
+
+/* SHOPIX PREMIUM PRODUCT IMAGES */
+
+.product-image {
+    width: 100%;
+    height: 240px;
+    display: block;
+    object-fit: cover;
+    object-position: center;
+    border-radius: 12px;
+    background: #26143D;
+    transition: transform 0.5s ease;
+}
+
+.product-card {
+    overflow: hidden;
+}
+
+.product-card:hover .product-image {
+    transform: scale(1.06);
 }

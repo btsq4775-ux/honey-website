@@ -1,0 +1,717 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SHOPIX | Premium Online Store</title>
+<meta name="description" content="Discover premium fashion, accessories and lifestyle products at SHOPIX.">
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #11091F;
+    color: white;
+}
+
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 22px 7%;
+    background: rgba(25,13,43,.9);
+    border-bottom: 1px solid rgba(255,79,163,.2);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    backdrop-filter: blur(15px);
+}
+
+.logo {
+    font-size: 30px;
+    font-weight: 900;
+    letter-spacing: 3px;
+}
+
+.logo span,
+.products h2 span {
+    color: #FF4FA3;
+}
+
+nav {
+    display: flex;
+    gap: 28px;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    font-size: 14px;
+    transition: .3s;
+}
+
+nav a:hover {
+    color: #FF4FA3;
+}
+
+.cart {
+    padding: 11px 20px;
+    border: 1px solid #FF4FA3;
+    border-radius: 25px;
+    background: rgba(255,79,163,.1);
+    color: white;
+    cursor: pointer;
+}
+
+.hero {
+    min-height: 520px;
+    display: flex;
+    align-items: center;
+    padding: 70px 8%;
+    background:
+        radial-gradient(circle at 80% 50%,rgba(255,79,163,.2),transparent 35%),
+        linear-gradient(135deg,#190D2B,#35105E);
+}
+
+.hero-content {
+    max-width: 650px;
+}
+
+.hero small {
+    color: #FF4FA3;
+    letter-spacing: 4px;
+    font-weight: bold;
+}
+
+.hero h1 {
+    font-size: clamp(45px,7vw,75px);
+    line-height: 1.1;
+    margin: 22px 0;
+}
+
+.hero h1 span {
+    color: #FF4FA3;
+}
+
+.hero p {
+    color: #C7BBD8;
+    line-height: 1.8;
+    max-width: 500px;
+}
+
+.shop-btn {
+    display: inline-block;
+    margin-top: 30px;
+    padding: 15px 32px;
+    border-radius: 30px;
+    background: linear-gradient(135deg,#8B35FF,#FF4FA3);
+    color: white;
+    text-decoration: none;
+    font-weight: bold;
+    transition: .3s;
+}
+
+.shop-btn:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 0 25px #FF4FA3;
+}
+
+.products {
+    padding: 80px 7%;
+    text-align: center;
+}
+
+.section-tag {
+    color: #FF4FA3;
+    letter-spacing: 4px;
+    font-size: 12px;
+    font-weight: bold;
+}
+
+.products h2 {
+    font-size: 38px;
+    margin: 15px 0;
+}
+
+.product-grid {
+    display: grid;
+    grid-template-columns: repeat(3,1fr);
+    gap: 25px;
+    margin-top: 45px;
+}
+
+.product-card {
+    padding: 18px;
+    text-align: left;
+    background: rgba(255,255,255,.05);
+    border: 1px solid rgba(255,79,163,.2);
+    border-radius: 18px;
+    overflow: hidden;
+    transition: .4s;
+}
+
+.product-card:hover {
+    transform: translateY(-10px);
+    border-color: #FF4FA3;
+    box-shadow: 0 0 25px rgba(255,79,163,.2);
+}
+
+.product-image {
+    width: 100%;
+    height: 240px;
+    display: block;
+    object-fit: cover;
+    object-position: center;
+    border-radius: 12px;
+    background: #26143D;
+    transition: transform .5s ease;
+}
+
+.product-card:hover .product-image {
+    transform: scale(1.06);
+}
+
+.product-card h3 {
+    margin-top: 20px;
+}
+
+.product-card p {
+    color: #FF4FA3;
+    margin-top: 10px;
+    font-weight: bold;
+}
+
+.add-cart {
+    width: 100%;
+    padding: 12px;
+    margin-top: 18px;
+    border: none;
+    border-radius: 10px;
+    color: white;
+    background: linear-gradient(135deg,#8B35FF,#FF4FA3);
+    cursor: pointer;
+    font-weight: bold;
+}
+
+.add-cart:hover {
+    box-shadow: 0 0 18px rgba(255,79,163,.5);
+}
+
+footer {
+    padding: 30px;
+    text-align: center;
+    background: #190D2B;
+    color: #C7BBD8;
+    border-top: 1px solid rgba(255,79,163,.2);
+}
+
+/* PREMIUM SHOPPING CART */
+
+.cart-modal {
+    display: none;
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
+    background: rgba(0,0,0,.8);
+    backdrop-filter: blur(10px);
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+}
+
+.cart-box {
+    width: 100%;
+    max-width: 550px;
+    max-height: 85vh;
+    overflow-y: auto;
+    padding: 35px;
+    background: #190D2B;
+    border: 1px solid rgba(255,79,163,.5);
+    border-radius: 22px;
+    box-shadow: 0 0 40px rgba(255,79,163,.2);
+    position: relative;
+}
+
+.cart-box h2 {
+    font-size: 28px;
+    margin-bottom: 25px;
+}
+
+.cart-box h2 span {
+    color: #FF4FA3;
+}
+
+.close-cart {
+    position: absolute;
+    top: 15px;
+    right: 20px;
+    background: none;
+    border: none;
+    color: white;
+    font-size: 32px;
+    cursor: pointer;
+}
+
+.cart-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    padding: 15px 0;
+    border-bottom: 1px solid rgba(255,255,255,.15);
+}
+
+.cart-item p {
+    color: #FF4FA3;
+    margin-top: 7px;
+}
+
+.quantity-controls button,
+.remove-item {
+    padding: 7px 12px;
+    border: 1px solid #FF4FA3;
+    border-radius: 7px;
+    background: transparent;
+    color: white;
+    cursor: pointer;
+}
+
+.remove-item {
+    margin-top: 8px;
+    color: #FF4FA3;
+}
+
+#cartTotal {
+    margin: 25px 0;
+    color: #FF4FA3;
+}
+
+.checkout-btn {
+    width: 100%;
+    padding: 15px;
+    border: none;
+    border-radius: 12px;
+    background: linear-gradient(135deg,#8B35FF,#FF4FA3);
+    color: white;
+    font-weight: bold;
+    cursor: pointer;
+    transition: .3s;
+}
+
+.checkout-btn:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 0 25px rgba(255,79,163,.5);
+}
+
+/* CHECKOUT FORM */
+
+#checkoutForm {
+    margin-top: 25px;
+}
+
+#checkoutForm h3 {
+    margin-bottom: 18px;
+}
+
+#checkoutForm input,
+#checkoutForm textarea {
+    width: 100%;
+    padding: 14px;
+    margin: 8px 0;
+    background: #26143D;
+    border: 1px solid rgba(255,79,163,.3);
+    border-radius: 10px;
+    color: white;
+    font-size: 14px;
+    outline: none;
+}
+
+#checkoutForm input:focus,
+#checkoutForm textarea:focus {
+    border-color: #FF4FA3;
+    box-shadow: 0 0 12px rgba(255,79,163,.2);
+}
+
+#checkoutForm textarea {
+    min-height: 100px;
+    resize: vertical;
+    font-family: Arial,sans-serif;
+}
+
+#checkoutForm input::placeholder,
+#checkoutForm textarea::placeholder {
+    color: #C7BBD8;
+}
+
+#confirmOrder {
+    margin-top: 15px;
+}
+
+@media(max-width:750px) {
+    header {
+        flex-wrap: wrap;
+        gap: 18px;
+    }
+
+    nav {
+        order: 3;
+        width: 100%;
+        justify-content: center;
+        flex-wrap: wrap;
+        gap: 15px;
+    }
+
+    .product-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .hero {
+        min-height: 430px;
+        padding: 50px 7%;
+    }
+}
+
+@media(max-width:500px) {
+    .cart-box {
+        padding: 25px 18px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- HEADER -->
+<header>
+    <div class="logo">SHOPIX<span>.</span></div>
+
+    <nav>
+        <a href="#home">Home</a>
+        <a href="#products">Products</a>
+        <a href="#about">About</a>
+    </nav>
+
+    <button class="cart" id="cartButton">
+        Cart (<span id="cartCount">0</span>)
+    </button>
+</header>
+
+<!-- SHOPPING CART -->
+<div id="cartModal" class="cart-modal">
+    <div class="cart-box">
+
+        <button id="closeCart" class="close-cart">×</button>
+
+        <h2>Your <span>Shopping Cart</span></h2>
+
+        <div id="cartItems"></div>
+
+        <h3 id="cartTotal">Total: Rs. 0</h3>
+
+        <button class="checkout-btn" id="checkoutBtn">
+            Proceed to Checkout
+        </button>
+
+        <!-- CHECKOUT FORM: Correctly placed here -->
+        <div id="checkoutForm" style="display:none;">
+
+            <h3>Delivery Details</h3>
+
+            <input type="text" id="customerName"
+                placeholder="Your Full Name">
+
+            <input type="tel" id="customerPhone"
+                placeholder="Phone Number">
+
+            <textarea id="customerAddress"
+                placeholder="Complete Delivery Address"></textarea>
+
+            <button class="checkout-btn" id="confirmOrder">
+                Confirm Order on WhatsApp
+            </button>
+
+        </div>
+
+    </div>
+</div>
+
+<!-- HERO -->
+<section class="hero" id="home">
+    <div class="hero-content">
+        <small>WELCOME TO SHOPIX</small>
+
+        <h1>
+            Discover Your
+            <span>Perfect Style.</span>
+        </h1>
+
+        <p>
+            Explore our exclusive collection of modern fashion,
+            premium accessories and lifestyle essentials.
+        </p>
+
+        <a href="#products" class="shop-btn">
+            Explore Collection →
+        </a>
+    </div>
+</section>
+
+<!-- PRODUCTS -->
+<section class="products" id="products">
+
+    <p class="section-tag">OUR COLLECTION</p>
+    <h2>Featured <span>Products</span></h2>
+
+    <div class="product-grid">
+
+        <div class="product-card">
+            <img class="product-image"
+                src="https://images.unsplash.com/photo-1542291026-7eec264c27ff?auto=format&fit=crop&w=900&q=85"
+                alt="Premium Sneakers" loading="lazy">
+
+            <h3>Premium Sneakers</h3>
+            <p>Rs. 5,999</p>
+            <button class="add-cart">Add to Cart</button>
+        </div>
+
+        <div class="product-card">
+            <img class="product-image"
+                src="https://images.unsplash.com/photo-1523275335684-37898b6baf30?auto=format&fit=crop&w=900&q=85"
+                alt="Luxury Watch" loading="lazy">
+
+            <h3>Luxury Watch</h3>
+            <p>Rs. 8,499</p>
+            <button class="add-cart">Add to Cart</button>
+        </div>
+
+        <div class="product-card">
+            <img class="product-image"
+                src="https://images.unsplash.com/photo-1553062407-98eeb64c6a62?auto=format&fit=crop&w=900&q=85"
+                alt="Modern Backpack" loading="lazy">
+
+            <h3>Modern Backpack</h3>
+            <p>Rs. 3,499</p>
+            <button class="add-cart">Add to Cart</button>
+        </div>
+
+    </div>
+</section>
+
+<!-- ABOUT -->
+<section class="products" id="about">
+    <p class="section-tag">ABOUT SHOPIX</p>
+    <h2>Style Meets <span>Quality.</span></h2>
+
+    <p>
+        SHOPIX is a sample e-commerce concept created by HONEY
+        Premium Digital Studio to demonstrate modern online store design.
+    </p>
+</section>
+
+<!-- FOOTER -->
+<footer>
+    © 2026 SHOPIX. A Demo Store by HONEY Digital Studio.
+</footer>
+
+<!-- COMPLETE SHOPPING CART JAVASCRIPT -->
+<script>
+
+let cart = [];
+
+const cartDisplay = document.getElementById("cartCount");
+const cartModal = document.getElementById("cartModal");
+const cartItems = document.getElementById("cartItems");
+const cartTotal = document.getElementById("cartTotal");
+const checkoutBtn = document.getElementById("checkoutBtn");
+const checkoutForm = document.getElementById("checkoutForm");
+
+// UPDATE CART
+function updateCart() {
+
+    cartDisplay.textContent = cart.reduce(
+        (total, item) => total + item.quantity, 0
+    );
+
+    cartItems.innerHTML = "";
+
+    let total = 0;
+
+    cart.forEach((item, index) => {
+
+        const subtotal = item.price * item.quantity;
+        total += subtotal;
+
+        cartItems.innerHTML += `
+            <div class="cart-item">
+                <div>
+                    <h3>${item.name}</h3>
+                    <p>Rs. ${subtotal.toLocaleString()}</p>
+
+                    <button class="remove-item"
+                        onclick="removeItem(${index})">
+                        Remove
+                    </button>
+                </div>
+
+                <div class="quantity-controls">
+                    <button onclick="changeQuantity(${index}, -1)">−</button>
+                    <span>${item.quantity}</span>
+                    <button onclick="changeQuantity(${index}, 1)">+</button>
+                </div>
+            </div>
+        `;
+    });
+
+    if (cart.length === 0) {
+        cartItems.innerHTML = "<p>Your cart is empty!</p>";
+    }
+
+    cartTotal.textContent =
+        "Total: Rs. " + total.toLocaleString();
+}
+
+// ADD TO CART
+document.querySelectorAll(".add-cart").forEach(button => {
+
+    button.addEventListener("click", function () {
+
+        const card = this.closest(".product-card");
+        const name = card.querySelector("h3").textContent;
+
+        const price = Number(
+            card.querySelector("p").textContent.replace(/[^0-9]/g, "")
+        );
+
+        const existing = cart.find(item => item.name === name);
+
+        if (existing) {
+            existing.quantity++;
+        } else {
+            cart.push({
+                name: name,
+                price: price,
+                quantity: 1
+            });
+        }
+
+        updateCart();
+
+        this.textContent = "Added ✓";
+
+        setTimeout(() => {
+            this.textContent = "Add to Cart";
+        }, 1000);
+
+    });
+
+});
+
+// CHANGE QUANTITY
+function changeQuantity(index, amount) {
+
+    cart[index].quantity += amount;
+
+    if (cart[index].quantity <= 0) {
+        cart.splice(index, 1);
+    }
+
+    updateCart();
+}
+
+// REMOVE PRODUCT
+function removeItem(index) {
+    cart.splice(index, 1);
+    updateCart();
+}
+
+// OPEN CART
+document.getElementById("cartButton").addEventListener("click", function () {
+
+    cartModal.style.display = "flex";
+    checkoutForm.style.display = "none";
+    checkoutBtn.style.display = "block";
+
+    updateCart();
+});
+
+// CLOSE CART
+document.getElementById("closeCart").addEventListener("click", function () {
+    cartModal.style.display = "none";
+});
+
+// CLOSE OUTSIDE
+cartModal.addEventListener("click", function (event) {
+
+    if (event.target === cartModal) {
+        cartModal.style.display = "none";
+    }
+
+});
+
+// OPEN CHECKOUT
+checkoutBtn.addEventListener("click", function () {
+
+    if (cart.length === 0) {
+        alert("Your cart is empty!");
+        return;
+    }
+
+    checkoutForm.style.display = "block";
+    checkoutBtn.style.display = "none";
+
+});
+
+// CONFIRM ORDER ON WHATSAPP
+document.getElementById("confirmOrder").addEventListener("click", function () {
+
+    const name = document.getElementById("customerName").value.trim();
+    const phone = document.getElementById("customerPhone").value.trim();
+    const address = document.getElementById("customerAddress").value.trim();
+
+    if (!name || !phone || !address) {
+        alert("Please fill in all delivery details!");
+        return;
+    }
+
+    let total = 0;
+
+    let message = "NEW SHOPIX ORDER\n\n";
+
+    message += "Customer: " + name + "\n";
+    message += "Phone: " + phone + "\n";
+    message += "Address: " + address + "\n\n";
+    message += "ORDER DETAILS:\n";
+
+    cart.forEach(item => {
+
+        const subtotal = item.price * item.quantity;
+        total += subtotal;
+
+        message += item.name + " x " + item.quantity;
+        message += " = Rs. " + subtotal.toLocaleString() + "\n";
+
+    });
+
+    message += "\nTOTAL: Rs. " + total.toLocaleString();
+
+    const whatsappNumber = "923320513045";
+
+    const whatsappURL =
+        "https://wa.me/" + whatsappNumber +
+        "?text=" + encodeURIComponent(message);
+
+    window.open(whatsappURL, "_blank");
+
+});
+
+</script>
+
+</body>
+</html>

@@ -384,3 +384,40 @@ inquiryForm.reset();
     });
 
 }
+/* HONEY INTERACTIVE MOUSE GLOW */
+
+const heroSection = document.querySelector(".hero");
+
+if (heroSection) {
+    heroSection.addEventListener("mousemove", function(event) {
+        const rect = heroSection.getBoundingClientRect();
+
+        const x = event.clientX - rect.left;
+        const y = event.clientY - rect.top;
+
+        heroSection.style.setProperty("--mouse-x", `${x}px`);
+        heroSection.style.setProperty("--mouse-y", `${y}px`);
+    });
+}
+
+/* HONEY MAGNETIC BUTTON EFFECT */
+
+document.querySelectorAll(".hero .btn").forEach(button => {
+
+    button.addEventListener("mousemove", function(event) {
+
+        const rect = button.getBoundingClientRect();
+
+        const x = event.clientX - rect.left - rect.width / 2;
+        const y = event.clientY - rect.top - rect.height / 2;
+
+        button.style.transform =
+            `translate(${x * 0.12}px, ${y * 0.12}px)`;
+
+    });
+
+    button.addEventListener("mouseleave", function() {
+        button.style.transform = "";
+    });
+
+});
